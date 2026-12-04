@@ -1,0 +1,1068 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/tispis/valuta"
+         xmlns="http://www.semanticweb.org/tispis/valuta#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/tispis/valuta"/>
+
+<owl:ObjectProperty rdf:about="#imeetSessiyu">
+  <rdfs:domain rdf:resource="#ValutnayaPara"/>
+  <rdfs:range rdf:resource="#TorgovayaSessiya"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">у пары есть день</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#imeetPokazatel">
+  <rdfs:domain rdf:resource="#TorgovayaSessiya"/>
+  <rdfs:range rdf:resource="#Pokazatel"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">у дня есть входы</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#imeetPrognoz">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#TorgovayaSessiya"/>
+  <rdfs:range rdf:resource="#Prognoz"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">у дня есть вывод</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#imeetUverennost">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="#Uverennost"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">насколько уверены</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#imeetRekomendaciyu">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="#Rekomendaciya"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">что делать</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#vvoditDannye">
+  <rdfs:domain rdf:resource="#Polzovatel"/>
+  <rdfs:range rdf:resource="#TorgovayaSessiya"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">кто ввёл сессию</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#imeetUslovie">
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="#Uslovie"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#osnovanNaPravile">
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="#Pravilo"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#imeetStroku">
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="#StrokaPoyasneniya"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#kodPary">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ValutnayaPara"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#znachenieKursa">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Kotirovka"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#izmenenieZaDen">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Kotirovka"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#znachenieRSI">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#TehnicheskayaKartina"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#trend5dney">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#TehnicheskayaKartina"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#obyom">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#TehnicheskayaKartina"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#volatilnost">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#TehnicheskayaKartina"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#resheniePoStavke">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#FundamentalnyFon"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#novostnoyFon">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#FundamentalnyFon"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#uverennostChislo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#kodPravila">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#ves">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#gruppaNapravleniya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#effektKod">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tekstEffekta">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#neNizhe">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#poryadok">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Pravilo"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#imyaPokazatelya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#operator">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#porog">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#porog2">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#znachenieStroka">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#podpis">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#edinica">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#poryadokUsloviya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Uslovie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#naimenovanie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#kodNapravleniya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#naimenovanieNapravleniya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#uverennostTekst">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tekstItoga">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nedostatochno">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Prognoz"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nomer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StrokaPoyasneniya"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#kodPravilaStroki">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StrokaPoyasneniya"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tekstUsloviya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StrokaPoyasneniya"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tekstEffektaStroki">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StrokaPoyasneniya"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#pokazatelFormy">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DopustimoeZnachenie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#poryadokZnachenie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DopustimoeZnachenie"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#porogSredney">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#porogVysokoy">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#chisloNizkaya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#chisloSrednyaya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#chisloVysokaya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#minIzmenenie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maxIzmenenie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#minRSI">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maxRSI">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#podpisRost">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#podpisSnizhenie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#podpisBokovik">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tekstNedostatochno">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#tekstBezUverennosti">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#rekomendaciyaVysokayaRost">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#rekomendaciyaVysokayaSnizhenie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#rekomendaciyaSrednyaya">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#rekomendaciyaNeVhodit">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ParametryVyvod"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#ValutnayaPara">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TorgovayaSessiya">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Pokazatel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Kotirovka">
+  <rdfs:subClassOf rdf:resource="#Pokazatel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TehnicheskayaKartina">
+  <rdfs:subClassOf rdf:resource="#Pokazatel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FundamentalnyFon">
+  <rdfs:subClassOf rdf:resource="#Pokazatel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Prognoz">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Rost">
+  <rdfs:subClassOf rdf:resource="#Prognoz"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">рост</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Snizhenie">
+  <rdfs:subClassOf rdf:resource="#Prognoz"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снижение</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Bokovik">
+  <rdfs:subClassOf rdf:resource="#Prognoz"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">боковой тренд</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Uverennost">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Nizkaya">
+  <rdfs:subClassOf rdf:resource="#Uverennost"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Srednyaya">
+  <rdfs:subClassOf rdf:resource="#Uverennost"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Vysokaya">
+  <rdfs:subClassOf rdf:resource="#Uverennost"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Rekomendaciya">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NeVhodit">
+  <rdfs:subClassOf rdf:resource="#Rekomendaciya"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Derzhat">
+  <rdfs:subClassOf rdf:resource="#Rekomendaciya"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GotovitPokupku">
+  <rdfs:subClassOf rdf:resource="#Rekomendaciya"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GotovitProdazhu">
+  <rdfs:subClassOf rdf:resource="#Rekomendaciya"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Polzovatel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ChastnyInvestor">
+  <rdfs:subClassOf rdf:resource="#Polzovatel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StazherAnalitik">
+  <rdfs:subClassOf rdf:resource="#Polzovatel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Pravilo">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Uslovie">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DopustimoeZnachenie">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ParametryVyvod">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StrokaPoyasneniya">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Znachenie_trend5dney_1">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">рост</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_trend5dney_2">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снижение</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_trend5dney_3">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">боковик</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_volatilnost_1">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">volatilnost</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">низкая</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_volatilnost_2">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">volatilnost</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">средняя</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_volatilnost_3">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">volatilnost</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">высокая</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_obyom_1">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">obyom</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ниже</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_obyom_2">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">obyom</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">норма</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_obyom_3">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">obyom</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">выше</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_resheniePoStavke_1">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">resheniePoStavke</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">повысили</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_resheniePoStavke_2">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">resheniePoStavke</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">без изменений</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_resheniePoStavke_3">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">resheniePoStavke</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снизили</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_novostnoyFon_1">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">novostnoyFon</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">позитив</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_novostnoyFon_2">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">novostnoyFon</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">нейтральный</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Znachenie_novostnoyFon_3">
+  <rdf:type rdf:resource="#DopustimoeZnachenie"/>
+  <pokazatelFormy rdf:datatype="http://www.w3.org/2001/XMLSchema#string">novostnoyFon</pokazatelFormy>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">негатив</znachenieStroka>
+  <poryadokZnachenie rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadokZnachenie>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R1">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R1_2"/>
+  <imeetUslovie rdf:resource="#Uslovie_R1_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R1</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rost</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">направление: рост</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ изменение за день &gt; +0.4% И тренд = рост ТО направление = рост.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R1_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">izmenenieZaDen</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">gt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">изменение за день</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</porog>
+  <edinica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">%</edinica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R1_2">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тренд 5 дней</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">рост</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R2">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R2_2"/>
+  <imeetUslovie rdf:resource="#Uslovie_R2_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R2</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">snizhenie</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">направление: снижение</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ изменение за день &lt; −0.4% И тренд = снижение ТО направление = снижение.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R2_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">izmenenieZaDen</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">изменение за день</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-0.4</porog>
+  <edinica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">%</edinica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R2_2">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тренд 5 дней</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снижение</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R3">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R3_2"/>
+  <imeetUslovie rdf:resource="#Uslovie_R3_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R3</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">bokovik</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">направление: боковой тренд</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ |изменение| &lt; 0.15% И RSI от 45 до 55 ТО направление = боковик.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R3_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">izmenenieZaDen</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">abs_lt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">изменение за день</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.15</porog>
+  <edinica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">%</edinica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R3_2">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">znachenieRSI</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">between</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RSI (14)</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.0</porog>
+  <porog2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">55.0</porog2>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R4">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R4_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R4</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">snizhenie</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">риск снижения (перекупленность)</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ RSI &gt; 70 ТО риск снижения (перекупленность).</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R4_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">znachenieRSI</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">gt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RSI (14)</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">70.0</porog>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R5">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R5_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R5</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rost</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">риск роста (перепроданность)</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ RSI &lt; 30 ТО риск роста (перепроданность).</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R5_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">znachenieRSI</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RSI (14)</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</porog>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R6">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R6_1"/>
+  <imeetUslovie rdf:resource="#Uslovie_R6_3"/>
+  <imeetUslovie rdf:resource="#Uslovie_R6_2"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R6</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rost</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">направление: рост</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ тренд = рост И RSI &lt; 70 И объём = выше ТО направление = рост, уверенность средняя/высокая.</rdfs:comment>
+  <neNizhe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">средняя</neNizhe>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R6_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тренд 5 дней</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">рост</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R6_2">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">znachenieRSI</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RSI (14)</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">70.0</porog>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R6_3">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">obyom</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">объём торгов</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">выше</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R7">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R7_2"/>
+  <imeetUslovie rdf:resource="#Uslovie_R7_1"/>
+  <imeetUslovie rdf:resource="#Uslovie_R7_3"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R7</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">snizhenie</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">направление: снижение</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ тренд = снижение И RSI &gt; 30 И объём = выше ТО направление = снижение, уверенность средняя/высокая.</rdfs:comment>
+  <neNizhe rdf:datatype="http://www.w3.org/2001/XMLSchema#string">средняя</neNizhe>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R7_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тренд 5 дней</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снижение</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R7_2">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">znachenieRSI</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">gt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">RSI (14)</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</porog>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R7_3">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">obyom</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">объём торгов</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">выше</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R8">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R8_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R8</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">snizhenie</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">давление на USD/BYN вниз</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ ставку повысили ТО давление на USD/BYN вниз (поддержка рубля).</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R8_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">resheniePoStavke</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">решение по ставке НБ</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">повысили</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R9">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R9_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R9</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rost</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">давление на USD/BYN вверх</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ ставку снизили ТО давление на USD/BYN вверх.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R9_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">resheniePoStavke</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">решение по ставке НБ</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снизили</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R10">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R10_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R10</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rost</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">сценарий роста USD/BYN</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ новостной фон = негатив (risk-off) ТО усиливается сценарий роста USD/BYN.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R10_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">novostnoyFon</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">новостной фон</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">негатив</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R11">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R11_1"/>
+  <imeetUslovie rdf:resource="#Uslovie_R11_2"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R11</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">snizhenie</gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">napravlenie</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ослабление доллара</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ новостной фон = позитив И тренд ≠ снижение ТО вероятнее стабильность или ослабление доллара.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R11_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">novostnoyFon</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">новостной фон</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">позитив</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R11_2">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">trend5dney</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">neq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">тренд 5 дней</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снижение</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R12">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R12_1"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R12</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ponizit_uverennost</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">понизить уверенность на одну ступень</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ волатильность = высокая ТО понизить уверенность любого направления на одну ступень.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R12_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">volatilnost</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">волатильность</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">высокая</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R13">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <imeetUslovie rdf:resource="#Uslovie_R13_1"/>
+  <imeetUslovie rdf:resource="#Uslovie_R13_2"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R13</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">neustoychivo</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">движение неустойчиво, рекомендация: не входить</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">13</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ объём = ниже И |изменение| &gt; 0.5% ТО движение считать неустойчивым, рекомендация = не входить.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R13_1">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">obyom</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">eq</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">объём торгов</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</poryadokUsloviya>
+  <znachenieStroka rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ниже</znachenieStroka>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Uslovie_R13_2">
+  <rdf:type rdf:resource="#Uslovie"/>
+  <imyaPokazatelya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">izmenenieZaDen</imyaPokazatelya>
+  <operator rdf:datatype="http://www.w3.org/2001/XMLSchema#string">abs_gt</operator>
+  <podpis rdf:datatype="http://www.w3.org/2001/XMLSchema#string">изменение за день</podpis>
+  <poryadokUsloviya rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</poryadokUsloviya>
+  <porog rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</porog>
+  <edinica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">%</edinica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R14">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R14</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">konflikt</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">направление: боковой тренд, рекомендация: не входить</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ЕСЛИ правила роста и снижения сработали одновременно ТО направление = боковик, рекомендация = не входить.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pravilo_R15">
+  <rdf:type rdf:resource="#Pravilo"/>
+  <kodPravila rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R15</kodPravila>
+  <ves rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</ves>
+  <gruppaNapravleniya rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></gruppaNapravleniya>
+  <effektKod rdf:datatype="http://www.w3.org/2001/XMLSchema#string">rekomendaciya</effektKod>
+  <tekstEffekta rdf:datatype="http://www.w3.org/2001/XMLSchema#string">сформировать рекомендацию по направлению и уверенности</tekstEffekta>
+  <poryadok rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</poryadok>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Уточнение к R15: при высокой уверенности рост → готовить покупку, снижение → готовить продажу; при средней уверенности → держать; при низкой уверенности, боковом тренде, конфликте R14 или неустойчивости R13 → не входить.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ParametryPoUmolchaniyu">
+  <rdf:type rdf:resource="#ParametryVyvod"/>
+  <porogSredney rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</porogSredney>
+  <porogVysokoy rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</porogVysokoy>
+  <chisloNizkaya rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</chisloNizkaya>
+  <chisloSrednyaya rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</chisloSrednyaya>
+  <chisloVysokaya rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</chisloVysokaya>
+  <minIzmenenie rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-10.0</minIzmenenie>
+  <maxIzmenenie rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</maxIzmenenie>
+  <minRSI rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</minRSI>
+  <maxRSI rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</maxRSI>
+  <podpisRost rdf:datatype="http://www.w3.org/2001/XMLSchema#string">рост</podpisRost>
+  <podpisSnizhenie rdf:datatype="http://www.w3.org/2001/XMLSchema#string">снижение</podpisSnizhenie>
+  <podpisBokovik rdf:datatype="http://www.w3.org/2001/XMLSchema#string">боковой тренд</podpisBokovik>
+  <tekstNedostatochno rdf:datatype="http://www.w3.org/2001/XMLSchema#string">неопределённость: недостаточно данных</tekstNedostatochno>
+  <tekstBezUverennosti rdf:datatype="http://www.w3.org/2001/XMLSchema#string">не оценивается</tekstBezUverennosti>
+  <rekomendaciyaVysokayaRost rdf:datatype="http://www.w3.org/2001/XMLSchema#string">готовить покупку</rekomendaciyaVysokayaRost>
+  <rekomendaciyaVysokayaSnizhenie rdf:datatype="http://www.w3.org/2001/XMLSchema#string">готовить продажу</rekomendaciyaVysokayaSnizhenie>
+  <rekomendaciyaSrednyaya rdf:datatype="http://www.w3.org/2001/XMLSchema#string">держать</rekomendaciyaSrednyaya>
+  <rekomendaciyaNeVhodit rdf:datatype="http://www.w3.org/2001/XMLSchema#string">не входить</rekomendaciyaNeVhodit>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Para_USD_BYN">
+  <rdf:type rdf:resource="#ValutnayaPara"/>
+  <imeetSessiyu rdf:resource="#Sessiya_Rost_01"/>
+  <kodPary rdf:datatype="http://www.w3.org/2001/XMLSchema#string">USD/BYN</kodPary>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Investor_01">
+  <rdf:type rdf:resource="#ChastnyInvestor"/>
+  <vvoditDannye rdf:resource="#Sessiya_Rost_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Stazher_01">
+  <rdf:type rdf:resource="#StazherAnalitik"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sessiya_Rost_01">
+  <rdf:type rdf:resource="#TorgovayaSessiya"/>
+  <imeetPokazatel rdf:resource="#Kotirovka_Primer"/>
+  <imeetPokazatel rdf:resource="#Fon_Primer"/>
+  <imeetPokazatel rdf:resource="#Tehnika_Primer"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Kotirovka_Primer">
+  <rdf:type rdf:resource="#Kotirovka"/>
+  <znachenieKursa rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.25</znachenieKursa>
+  <izmenenieZaDen rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</izmenenieZaDen>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tehnika_Primer">
+  <rdf:type rdf:resource="#TehnicheskayaKartina"/>
+  <znachenieRSI rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</znachenieRSI>
+  <trend5dney rdf:datatype="http://www.w3.org/2001/XMLSchema#string">рост</trend5dney>
+  <obyom rdf:datatype="http://www.w3.org/2001/XMLSchema#string">выше</obyom>
+  <volatilnost rdf:datatype="http://www.w3.org/2001/XMLSchema#string">средняя</volatilnost>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Fon_Primer">
+  <rdf:type rdf:resource="#FundamentalnyFon"/>
+  <resheniePoStavke rdf:datatype="http://www.w3.org/2001/XMLSchema#string">без изменений</resheniePoStavke>
+  <novostnoyFon rdf:datatype="http://www.w3.org/2001/XMLSchema#string">нейтральный</novostnoyFon>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

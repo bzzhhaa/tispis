@@ -1,0 +1,214 @@
+:root {
+  color-scheme: light;
+  --ink: #3a2a1f;
+  --muted: #7d6758;
+  --line: #e6d5c0;
+  --bg: #f3eadb;
+  --card: #fffaf3;
+  --gold: #a67c42;
+  --brown: #6e4b32;
+  --brown-dark: #563926;
+  --green: #3d6b45;
+  --red: #8c3a32;
+  --amber: #8a6232;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 40px 16px 56px;
+  font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, #faf4ea 0%, var(--bg) 42%);
+}
+
+.card {
+  width: min(760px, 100%);
+  margin: 0 auto 22px;
+  padding: 32px 32px 24px;
+  background: var(--card);
+  border: 1px solid #d7c4a8;
+  border-top: 4px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: 0 14px 32px rgba(90, 60, 30, 0.07);
+}
+
+h1, h2, h3 { margin: 0; font-weight: 650; }
+
+h1 {
+  font-size: 26px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 2px;
+  margin: 14px auto 0;
+  background: var(--gold);
+}
+
+h2 {
+  margin: 26px 0 16px;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+h3 { margin: 8px 0 10px; font-size: 17px; }
+
+.note, .footnote, .hint, .summary {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.note { margin: 14px 0 0; text-align: center; font-size: 14px; }
+
+.footnote { margin: 18px 0 0; font-size: 13px; }
+
+.hint { display: block; margin-top: 4px; font-size: 12px; }
+
+.error {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #f8e6df;
+  color: var(--red);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 8px 16px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.label { font-size: 16px; }
+
+input[type="text"], select {
+  width: min(280px, 100%);
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #cbb89a;
+  border-radius: 4px;
+  font: inherit;
+  color: var(--ink);
+  background: #fffdf9;
+}
+
+input[type="text"]:focus, select:focus {
+  outline: 2px solid rgba(166, 124, 66, 0.35);
+  border-color: var(--gold);
+}
+
+input[type="radio"] { accent-color: var(--brown); }
+
+.choices { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+.radio { display: inline-flex; align-items: center; gap: 6px; }
+
+.buttons { display: flex; gap: 12px; margin-top: 26px; }
+
+button {
+  min-width: 148px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primary {
+  color: #fffaf3;
+  background: var(--brown);
+  border: 1px solid var(--brown);
+}
+
+.primary:hover { background: var(--brown-dark); }
+
+.secondary {
+  color: var(--brown);
+  background: transparent;
+  border: 1px solid #c4a882;
+}
+
+.secondary:hover { background: #f6efe4; }
+
+dl { margin: 20px 0; }
+dl > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 18px;
+  font-size: 15px;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: #f6ecdf; font-weight: 650; }
+td:first-child, th:first-child { width: 88px; white-space: nowrap; }
+
+.card.result {
+  padding: 0 32px 24px;
+  border-top: 0;
+  overflow: hidden;
+}
+
+.result-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  margin: 0 -32px 20px;
+  padding: 16px 32px;
+  color: #fffaf3;
+}
+
+.result-band h2,
+.band-direction { margin: 0; color: inherit; }
+
+.band-direction {
+  font-size: 22px;
+  font-weight: 650;
+  text-align: right;
+}
+
+.result-rost .result-band { background: var(--green); }
+.result-snizhenie .result-band { background: var(--red); }
+.result-bokovik .result-band,
+.result-net .result-band { background: var(--gold); }
+
+.result form { margin-top: 4px; }
+
+@media (max-width: 680px) {
+  .card { padding: 22px 16px; }
+  .card.result { padding: 0 16px 22px; }
+  .result-band {
+    flex-wrap: wrap;
+    margin: 0 -16px 16px;
+    padding: 14px 16px;
+  }
+  .band-direction { text-align: left; }
+  .row, dl > div { grid-template-columns: 1fr; }
+  input[type="text"], select { width: 100%; }
+}
